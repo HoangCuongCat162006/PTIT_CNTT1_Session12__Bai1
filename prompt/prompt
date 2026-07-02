@@ -1,0 +1,127 @@
+# PROMPT PHÂN TÍCH HỆ THỐNG eKYC
+
+## Prompt
+
+Bạn hãy đóng vai một **Senior Business Analyst có hơn 10 năm kinh nghiệm trong lĩnh vực FinTech và Ngân hàng số**, đã từng tham gia phân tích và triển khai nhiều hệ thống eKYC cho ngân hàng.
+
+Tôi đang thực hiện bài tập phân tích nghiệp vụ.
+
+Bối cảnh nghiệp vụ như sau:
+
+Ngân hàng số ABC Bank muốn số hóa hoàn toàn quy trình mở tài khoản trực tuyến bằng eKYC.
+
+Quy trình hiện tại:
+
+- Khách hàng tải ứng dụng.
+- Đăng ký thông tin cá nhân.
+- Chụp ảnh mặt trước CCCD.
+- Chụp ảnh mặt sau CCCD.
+- Thực hiện quét khuôn mặt (Liveness Check).
+- Hệ thống OCR đọc thông tin CCCD.
+- Hệ thống AI đối chiếu khuôn mặt với ảnh trên CCCD.
+- Nếu hợp lệ, hệ thống tự động mở tài khoản và cấp số tài khoản.
+- Không có sự can thiệp của giao dịch viên (Zero Manual Operation).
+
+Hãy phân tích đầy đủ theo các mục dưới đây.
+
+---
+
+## 1. Actors
+
+Liệt kê toàn bộ Actors tham gia hệ thống.
+
+Mỗi Actor cần mô tả:
+
+- Vai trò
+- Trách nhiệm
+- Mục tiêu
+
+---
+
+## 2. Business Flow
+
+Phân tích toàn bộ luồng nghiệp vụ từng bước.
+
+Trình bày theo bảng:
+
+- Step
+- Actor
+- Action
+- System Response
+
+---
+
+## 3. Functional Requirements
+
+Liệt kê toàn bộ Functional Requirements.
+
+Mỗi Requirement gồm:
+
+- ID
+- Requirement
+- Priority (High/Medium/Low)
+
+---
+
+## 4. Non Functional Requirements
+
+Phân tích các yêu cầu:
+
+- Security
+- Performance
+- Availability
+- Reliability
+- Scalability
+- Compliance
+- Logging
+- Audit
+- User Experience
+
+---
+
+## 5. Assumptions
+
+Đưa ra các giả định của hệ thống.
+
+---
+
+## 6. Business Rules
+
+Liệt kê các Business Rules của ngân hàng.
+
+---
+
+## 7. User Stories
+
+Sinh User Stories theo chuẩn:
+
+As a ...
+I want ...
+So that ...
+
+Có thêm:
+
+- Priority
+- Acceptance Criteria
+
+---
+
+## 8. Use Cases
+
+Sinh toàn bộ Use Cases.
+
+Mỗi Use Case gồm:
+
+- Use Case ID
+- Name
+- Actor
+- Preconditions
+- Main Flow
+- Alternative Flow
+- Postconditions
+
+---
+
+## 9. Tổng kết
+
+Cuối cùng hãy tóm tắt toàn bộ hệ thống dưới góc nhìn Business Analyst.

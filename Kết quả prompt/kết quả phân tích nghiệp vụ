@@ -1,0 +1,479 @@
+# TÀI LIỆU PHÂN TÍCH HỆ THỐNG eKYC
+
+## 1. Giới thiệu
+
+ABC Bank triển khai hệ thống mở tài khoản trực tuyến bằng công nghệ eKYC nhằm số hóa hoàn toàn quy trình xác minh khách hàng, giảm thiểu sự can thiệp của nhân viên giao dịch.
+
+Mục tiêu:
+
+- Mở tài khoản 100% trực tuyến
+- Zero Manual Operation
+- Giảm thời gian xử lý
+- Nâng cao trải nghiệm khách hàng
+
+---
+
+# 2. Actors
+
+| Actor | Vai trò |
+|---------|---------|
+| Customer | Đăng ký mở tài khoản |
+| Mobile App | Giao diện người dùng |
+| eKYC Service | Xử lý định danh điện tử |
+| OCR Engine | Trích xuất thông tin CCCD |
+| Face Recognition AI | So khớp khuôn mặt |
+| Liveness Detection | Kiểm tra khuôn mặt thật |
+| Core Banking | Tạo tài khoản ngân hàng |
+| Notification Service | Gửi thông báo |
+
+---
+
+# 3. Business Flow
+
+| Bước | Actor | Hành động |
+|-------|---------|-------------|
+|1|Customer|Tải ứng dụng|
+|2|Customer|Đăng ký tài khoản|
+|3|Customer|Nhập thông tin cá nhân|
+|4|Customer|Chụp mặt trước CCCD|
+|5|Customer|Chụp mặt sau CCCD|
+|6|OCR|Đọc thông tin CCCD|
+|7|Customer|Quét khuôn mặt|
+|8|Liveness AI|Kiểm tra khuôn mặt thật|
+|9|Face AI|Đối chiếu ảnh CCCD|
+|10|System|Kiểm tra dữ liệu|
+|11|Core Banking|Sinh số tài khoản|
+|12|Notification|Thông báo thành công|
+
+---
+
+# 4. Functional Requirements
+
+| ID | Requirement | Priority |
+|----|-------------|----------|
+|FR01|Đăng ký tài khoản|High|
+|FR02|Nhập thông tin cá nhân|High|
+|FR03|Upload CCCD|High|
+|FR04|OCR CCCD|High|
+|FR05|Liveness Check|High|
+|FR06|Face Matching|High|
+|FR07|Kiểm tra dữ liệu|High|
+|FR08|Tạo tài khoản|High|
+|FR09|Sinh số tài khoản|High|
+|FR10|Gửi thông báo|Medium|
+|FR11|Lưu lịch sử|Medium|
+|FR12|Ghi log hệ thống|Medium|
+
+---
+
+# 5. Non Functional Requirements
+
+## Security
+
+- Mã hóa AES-256
+- TLS 1.3
+- Xác thực OAuth2
+
+## Performance
+
+- OCR dưới 5 giây
+- Face Matching dưới 3 giây
+- Toàn bộ quy trình dưới 60 giây
+
+## Availability
+
+- Uptime ≥ 99.9%
+
+## Reliability
+
+- Backup dữ liệu
+- Retry khi lỗi mạng
+
+## Scalability
+
+- Hỗ trợ tối thiểu 10.000 người dùng đồng thời
+
+## Compliance
+
+- Tuân thủ quy định eKYC của Ngân hàng Nhà nước
+- Tuân thủ Luật An toàn thông tin
+
+## Logging
+
+- Ghi nhận toàn bộ giao dịch
+
+## Audit
+
+- Theo dõi toàn bộ thao tác
+
+## User Experience
+
+- Giao diện đơn giản
+- Hướng dẫn từng bước
+- Thông báo lỗi rõ ràng
+
+---
+
+# 6. Assumptions
+
+- Người dùng có CCCD gắn chip hợp lệ.
+- Thiết bị có camera.
+- Có kết nối Internet.
+- Máy chủ hoạt động bình thường.
+- Dịch vụ OCR luôn sẵn sàng.
+
+---
+
+# 7. Business Rules
+
+BR01 Người dùng phải đủ 18 tuổi.
+
+BR02 Một CCCD chỉ được mở một tài khoản.
+
+BR03 CCCD phải còn hiệu lực.
+
+BR04 Face Matching ≥ 90%.
+
+BR05 Liveness Check phải thành công.
+
+BR06 Không cho phép ảnh chụp màn hình thay thế khuôn mặt thật.
+
+BR07 Hệ thống tự động cấp số tài khoản.
+
+BR08 Nếu thất bại quá 5 lần thì khóa quy trình trong 24 giờ.
+
+---
+
+# TÀI LIỆU ĐẶC TẢ USER STORIES & USE CASES
+
+# User Stories
+
+## US01
+
+As a customer
+
+I want to đăng ký tài khoản
+
+So that tôi có thể sử dụng dịch vụ ngân hàng.
+
+Acceptance Criteria
+
+- Có thể nhập thông tin.
+- Kiểm tra dữ liệu hợp lệ.
+
+---
+
+## US02
+
+As a customer
+
+I want to chụp CCCD
+
+So that hệ thống xác minh danh tính.
+
+Acceptance Criteria
+
+- Chụp đủ hai mặt.
+- OCR đọc thành công.
+
+---
+
+## US03
+
+As a customer
+
+I want to quét khuôn mặt
+
+So that hệ thống xác minh chính xác.
+
+Acceptance Criteria
+
+- Liveness thành công.
+- Face Matching ≥ 90%.
+
+---
+
+## US04
+
+As a customer
+
+I want hệ thống tạo tài khoản
+
+So that tôi sử dụng được ngay.
+
+Acceptance Criteria
+
+- Sinh số tài khoản.
+- Gửi thông báo.
+
+---
+
+# Use Cases
+
+## UC01 Đăng ký tài khoản
+
+Actor: Customer
+
+Precondition
+
+Đã cài ứng dụng.
+
+Main Flow
+
+1. Chọn đăng ký.
+2. Nhập thông tin.
+3. Xác nhận.
+
+Alternative
+
+Thông tin sai.
+
+Postcondition
+
+Thông tin được lưu.
+
+---
+
+## UC02 Xác thực CCCD
+
+Actor
+
+Customer
+
+Main Flow
+
+1. Chụp mặt trước.
+2. Chụp mặt sau.
+3. OCR xử lý.
+
+Alternative
+
+Ảnh mờ.
+
+Postcondition
+
+Thông tin CCCD được lưu.
+
+---
+
+## UC03 Liveness Check
+
+Actor
+
+Customer
+
+Main Flow
+
+1. Mở camera.
+2. Quét khuôn mặt.
+3. AI kiểm tra.
+
+Alternative
+
+Không phát hiện khuôn mặt.
+
+Postcondition
+
+Xác minh thành công.
+
+---
+
+## UC04 Face Matching
+
+Actor
+
+AI
+
+Main Flow
+
+1. So khớp ảnh.
+2. Tính điểm.
+
+Alternative
+
+Điểm dưới 90%.
+
+Postcondition
+
+Đạt hoặc từ chối.
+
+---
+
+## UC05 Tạo tài khoản
+
+Actor
+
+Core Banking
+
+Main Flow
+
+1. Sinh CIF.
+2. Sinh Account Number.
+3. Lưu dữ liệu.
+4. Gửi thông báo.
+
+Alternative
+
+Core Banking lỗi.
+
+Postcondition
+
+Khách hàng có tài khoản mới.
+
+---
+
+# KẾT QUẢ PHÂN TÍCH NGHIỆP VỤ# PROMPT PHÂN TÍCH HỆ THỐNG eKYC
+
+                             ## Prompt
+
+                             Bạn hãy đóng vai một **Senior Business Analyst có hơn 10 năm kinh nghiệm trong lĩnh vực FinTech và Ngân hàng số**, đã từng tham gia phân tích và triển khai nhiều hệ thống eKYC cho ngân hàng.
+
+                             Tôi đang thực hiện bài tập phân tích nghiệp vụ.
+
+                             Bối cảnh nghiệp vụ như sau:
+
+                             Ngân hàng số ABC Bank muốn số hóa hoàn toàn quy trình mở tài khoản trực tuyến bằng eKYC.
+
+                             Quy trình hiện tại:
+
+                             - Khách hàng tải ứng dụng.
+                             - Đăng ký thông tin cá nhân.
+                             - Chụp ảnh mặt trước CCCD.
+                             - Chụp ảnh mặt sau CCCD.
+                             - Thực hiện quét khuôn mặt (Liveness Check).
+                             - Hệ thống OCR đọc thông tin CCCD.
+                             - Hệ thống AI đối chiếu khuôn mặt với ảnh trên CCCD.
+                             - Nếu hợp lệ, hệ thống tự động mở tài khoản và cấp số tài khoản.
+                             - Không có sự can thiệp của giao dịch viên (Zero Manual Operation).
+
+                             Hãy phân tích đầy đủ theo các mục dưới đây.
+
+                             ---
+
+                             ## 1. Actors
+
+                             Liệt kê toàn bộ Actors tham gia hệ thống.
+
+                             Mỗi Actor cần mô tả:
+
+                             - Vai trò
+                             - Trách nhiệm
+                             - Mục tiêu
+
+                             ---
+
+                             ## 2. Business Flow
+
+                             Phân tích toàn bộ luồng nghiệp vụ từng bước.
+
+                             Trình bày theo bảng:
+
+                             - Step
+                             - Actor
+                             - Action
+                             - System Response
+
+                             ---
+
+                             ## 3. Functional Requirements
+
+                             Liệt kê toàn bộ Functional Requirements.
+
+                             Mỗi Requirement gồm:
+
+                             - ID
+                             - Requirement
+                             - Priority (High/Medium/Low)
+
+                             ---
+
+                             ## 4. Non Functional Requirements
+
+                             Phân tích các yêu cầu:
+
+                             - Security
+                             - Performance
+                             - Availability
+                             - Reliability
+                             - Scalability
+                             - Compliance
+                             - Logging
+                             - Audit
+                             - User Experience
+
+                             ---
+
+                             ## 5. Assumptions
+
+                             Đưa ra các giả định của hệ thống.
+
+                             ---
+
+                             ## 6. Business Rules
+
+                             Liệt kê các Business Rules của ngân hàng.
+
+                             ---
+
+                             ## 7. User Stories
+
+                             Sinh User Stories theo chuẩn:
+
+                             As a ...
+                             I want ...
+                             So that ...
+
+                             Có thêm:
+
+                             - Priority
+                             - Acceptance Criteria
+
+                             ---
+
+                             ## 8. Use Cases
+
+                             Sinh toàn bộ Use Cases.
+
+                             Mỗi Use Case gồm:
+
+                             - Use Case ID
+                             - Name
+                             - Actor
+                             - Preconditions
+                             - Main Flow
+                             - Alternative Flow
+                             - Postconditions
+
+                             ---
+
+                             ## 9. Tổng kết
+
+                             Cuối cùng hãy tóm tắt toàn bộ hệ thống dưới góc nhìn Business Analyst.
+
+## Điểm mạnh của hệ thống
+
+- Tự động hóa toàn bộ quy trình.
+- Giảm chi phí vận hành.
+- Tăng tốc độ mở tài khoản.
+- Nâng cao trải nghiệm người dùng.
+- Hạn chế gian lận nhờ AI.
+
+## Rủi ro
+
+- OCR đọc sai.
+- Face Matching thất bại.
+- Camera chất lượng thấp.
+- Mất kết nối Internet.
+- Giả mạo giấy tờ.
+
+## Đề xuất
+
+- Bổ sung kiểm tra chống giả mạo CCCD.
+- Thêm xác thực OTP.
+- Theo dõi nhật ký Audit.
+- Giám sát AI theo thời gian thực.
+- Cảnh báo khi phát hiện hành vi bất thường.
+
+## Kết luận
+
+Hệ thống eKYC của ABC Bank đáp ứng mục tiêu "Zero Manual Operation", tự động hóa toàn bộ quy trình mở tài khoản trực tuyến. Việc áp dụng OCR, Face Matching, Liveness Detection và tích hợp Core Banking giúp tăng tốc độ xử lý, giảm chi phí vận hành, nâng cao trải nghiệm khách hàng và đảm bảo tính bảo mật, chính xác trong quá trình định danh điện tử.
